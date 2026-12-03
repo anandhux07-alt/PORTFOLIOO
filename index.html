@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anandakrishnan R | Portfolio</title>
+    <title>Anandakrishnan R | BCA Data Science & Software Developer Portfolio</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,17 +11,21 @@
 
     <style>
         :root {
-            --bg: #f4f1eb;
-            --bg-alt: #ebe7df;
-            --dark: #111111;
-            --dark-card: #1b1b1b;
-            --accent: #e85d3f;
-            --text: #171717;
-            --muted: #66625c;
-            --border: #d5d0c7;
+            --bg: #f6f4ef;
+            --bg-alt: #ede9e0;
+            --surface: #ffffff;
+            --dark: #111214;
+            --dark-card: #191b1e;
+            --accent: #e05336;
+            --accent-hover: #c94328;
+            --text: #141517;
+            --muted: #5c5953;
+            --border: #dad5cb;
             --serif: "Playfair Display", Georgia, serif;
-            --sans: "Plus Jakarta Sans", Arial, sans-serif;
+            --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
             --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --shadow-sm: 0 4px 16px rgba(17, 18, 20, 0.05);
+            --shadow-md: 0 14px 34px rgba(17, 18, 20, 0.08);
         }
 
         * {
@@ -35,8 +39,9 @@
             font-family: var(--sans);
             background: var(--bg);
             color: var(--text);
-            line-height: 1.6;
+            line-height: 1.65;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
         a {
@@ -49,33 +54,49 @@
             color: #fff;
         }
 
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* Navigation */
         nav {
             width: 100%;
-            height: 78px;
+            height: 76px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 7%;
-            background: rgba(244, 241, 235, 0.92);
-            backdrop-filter: blur(12px);
+            background: rgba(246, 244, 239, 0.9);
+            backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
             position: fixed;
             top: 0;
             left: 0;
             z-index: 1000;
-            transition: height 0.25s ease, box-shadow 0.25s ease;
+            transition: height 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
         }
 
         nav.scrolled {
             height: 66px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            background: rgba(246, 244, 239, 0.97);
+            box-shadow: var(--shadow-sm);
         }
 
         .logo {
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 800;
-            letter-spacing: -1.5px;
+            letter-spacing: -1.2px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
         }
 
         .logo span {
@@ -85,14 +106,14 @@
         nav ul {
             display: flex;
             list-style: none;
-            gap: 30px;
+            gap: 32px;
         }
 
         nav ul li a {
             font-size: 13px;
             font-weight: 600;
-            color: #5c5954;
-            padding-bottom: 4px;
+            color: var(--muted);
+            padding-bottom: 5px;
             border-bottom: 2px solid transparent;
             transition: color 0.2s, border-color 0.2s;
         }
@@ -109,18 +130,37 @@
             gap: 12px;
         }
 
+        .nav-resume-mini {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            background: var(--surface);
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .nav-resume-mini:hover {
+            border-color: var(--text);
+        }
+
         .nav-contact {
             padding: 9px 22px;
-            border: 1.5px solid var(--text);
+            background: var(--dark);
+            color: #fff;
+            border: 1.5px solid var(--dark);
             border-radius: 30px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
-            transition: background 0.25s, color 0.25s;
+            transition: background 0.25s, border-color 0.25s, transform 0.2s;
         }
 
         .nav-contact:hover {
-            background: var(--text);
-            color: #fff;
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-1px);
         }
 
         .menu-toggle {
@@ -137,26 +177,26 @@
         /* Hero */
         .hero {
             min-height: 100vh;
-            padding: 125px 7% 70px;
+            padding: 124px 7% 76px;
             display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
+            grid-template-columns: 1.25fr 0.75fr;
             align-items: center;
-            gap: 55px;
+            gap: 56px;
             position: relative;
             overflow: hidden;
             background-image:
-                linear-gradient(to right, rgba(23, 23, 23, 0.035) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(23, 23, 23, 0.035) 1px, transparent 1px);
-            background-size: 46px 46px;
+                linear-gradient(to right, rgba(20, 21, 23, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(20, 21, 23, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
         }
 
         .hero-number {
             position: absolute;
             right: 4%;
-            top: 88px;
-            font-size: 190px;
+            top: 84px;
+            font-size: 185px;
             font-weight: 800;
-            color: rgba(226, 220, 210, 0.78);
+            color: rgba(224, 218, 208, 0.72);
             z-index: 0;
             user-select: none;
             pointer-events: none;
@@ -169,35 +209,46 @@
         }
 
         .hero-left {
-            max-width: 700px;
+            max-width: 710px;
         }
 
-        .hello {
-            display: inline-block;
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             padding: 6px 14px;
-            background: rgba(232, 93, 63, 0.08);
-            border: 1px solid rgba(232, 93, 63, 0.22);
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 30px;
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: 2.5px;
-            color: var(--accent);
-            margin-bottom: 18px;
+            letter-spacing: 1.6px;
+            color: var(--text);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .status-badge .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
         }
 
         .hero h1 {
             font-family: var(--serif);
-            font-size: clamp(44px, 5.4vw, 76px);
-            line-height: 1.02;
+            font-size: clamp(44px, 5.2vw, 74px);
+            line-height: 1.03;
             font-weight: 500;
-            letter-spacing: -2px;
+            letter-spacing: -1.8px;
             margin-bottom: 14px;
         }
 
         .hero h1 span {
             color: var(--accent);
             font-style: italic;
-            padding-left: 6px;
+            padding-left: 4px;
         }
 
         /* Course & Animated Summary Pill */
@@ -212,23 +263,23 @@
         .hero-course-label {
             font-size: 13px;
             font-weight: 800;
-            letter-spacing: 1.6px;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
-            color: var(--text);
+            color: var(--muted);
         }
 
         .hero-ticker {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            padding: 7px 14px;
+            padding: 8px 16px;
             background: var(--dark);
-            color: #f4f1eb;
+            color: #f6f4ef;
             border-radius: 30px;
-            border: 1px solid #2b2b2b;
+            border: 1px solid #2b2d30;
             font-size: 12px;
             font-weight: 600;
-            box-shadow: 0 8px 20px rgba(17, 17, 17, 0.08);
+            box-shadow: var(--shadow-sm);
             max-width: 100%;
         }
 
@@ -281,7 +332,7 @@
         }
 
         .hero-description {
-            max-width: 545px;
+            max-width: 565px;
             color: var(--muted);
             font-size: 15.5px;
             line-height: 1.8;
@@ -300,47 +351,49 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 14px 26px;
-            font-size: 13px;
+            padding: 13px 25px;
+            font-size: 12.5px;
             font-weight: 700;
+            letter-spacing: 0.6px;
             cursor: pointer;
             font-family: var(--sans);
-            transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+            border-radius: 4px;
+            transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.2s, box-shadow 0.2s;
         }
 
         .btn-main {
-            background: var(--text);
+            background: var(--dark);
             color: #fff;
-            border: 1.5px solid var(--text);
+            border: 1.5px solid var(--dark);
         }
 
         .btn-main:hover {
             background: var(--accent);
             border-color: var(--accent);
             transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(224, 83, 54, 0.24);
         }
 
         .btn-outline {
-            border: 1.5px solid #a9a49b;
-            color: #2b2b2b;
-            background: rgba(244, 241, 235, 0.85);
+            border: 1.5px solid #b5afa4;
+            color: var(--text);
+            background: var(--surface);
         }
 
         .btn-outline:hover {
-            border-color: var(--text);
-            background: #fff;
+            border-color: var(--dark);
             transform: translateY(-2px);
         }
 
         .btn-resume {
-            padding: 11px 18px;
-            font-size: 11.5px;
+            padding: 13px 22px;
+            font-size: 12px;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             color: var(--accent);
-            background: rgba(232, 93, 63, 0.08);
-            border: 1.5px solid rgba(232, 93, 63, 0.45);
-            border-radius: 30px;
+            background: rgba(224, 83, 54, 0.08);
+            border: 1.5px solid rgba(224, 83, 54, 0.45);
+            border-radius: 4px;
         }
 
         .btn-resume:hover {
@@ -351,25 +404,27 @@
         }
 
         .hero-info {
-            display: flex;
-            gap: 44px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
             border-top: 1px solid var(--border);
-            padding-top: 20px;
+            padding-top: 22px;
             max-width: 580px;
         }
 
         .info-item span {
             display: block;
-            color: #99938b;
+            color: #8b857c;
             font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 2px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
             margin-bottom: 4px;
         }
 
         .info-item strong {
             font-size: 13.5px;
             font-weight: 700;
+            color: var(--text);
         }
 
         /* Photo Card */
@@ -380,32 +435,36 @@
         }
 
         .photo-card {
-            width: 285px;
-            background: #171717;
-            padding: 11px;
-            transform: rotate(2deg);
-            box-shadow: 16px 20px 0 #ded8cf, 0 20px 40px rgba(0, 0, 0, 0.12);
+            width: 295px;
+            background: var(--dark);
+            padding: 14px;
+            border-radius: 6px;
+            box-shadow: 18px 22px 0 #dfd9ce, var(--shadow-md);
             position: relative;
-            transition: transform 0.3s var(--ease);
+            transition: transform 0.35s var(--ease);
         }
 
         .photo-card:hover {
-            transform: rotate(0deg) translateY(-4px);
+            transform: translateY(-5px);
         }
 
         .photo-frame {
             overflow: hidden;
-            background: #1e1e1e;
+            background: #141517;
             width: 100%;
-            height: 335px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            height: 295px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.07);
         }
 
         .photo-frame img {
             width: 100%;
-            height: 100%;
+            height: 158%;
             object-fit: cover;
-            object-position: center top;
+            object-position: center 2%;
             display: block;
         }
 
@@ -419,7 +478,7 @@
             font-size: 112px;
             font-weight: 600;
             letter-spacing: -4px;
-            color: #f4f1eb;
+            color: #f6f4ef;
             user-select: none;
         }
 
@@ -428,9 +487,9 @@
         }
 
         .photo-caption {
-            background: #171717;
+            background: var(--dark);
             color: #fff;
-            padding: 13px 6px 4px;
+            padding: 14px 4px 4px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -438,32 +497,33 @@
 
         .photo-caption strong {
             font-family: var(--serif);
-            font-size: 16px;
+            font-size: 16.5px;
             font-weight: 500;
             display: block;
         }
 
         .photo-caption p {
-            color: #9e9e9e;
-            font-size: 11px;
+            color: #a1a1aa;
+            font-size: 11.5px;
             margin-top: 2px;
         }
 
         .photo-tag {
             font-size: 10px;
-            font-weight: 700;
+            font-weight: 800;
+            letter-spacing: 0.8px;
             color: var(--accent);
-            border: 1px solid rgba(232, 93, 63, 0.45);
-            padding: 3px 8px;
+            border: 1px solid rgba(224, 83, 54, 0.45);
+            padding: 4px 9px;
             border-radius: 20px;
         }
 
         .photo-label {
             position: absolute;
-            right: -28px;
-            bottom: 32px;
-            width: 80px;
-            height: 80px;
+            right: -24px;
+            bottom: 34px;
+            width: 78px;
+            height: 78px;
             border-radius: 50%;
             background: var(--accent);
             color: #fff;
@@ -473,10 +533,9 @@
             text-align: center;
             font-size: 9.5px;
             font-weight: 800;
-            line-height: 1.2;
+            line-height: 1.25;
             letter-spacing: 1px;
-            transform: rotate(-8deg);
-            box-shadow: 0 10px 22px rgba(232, 93, 63, 0.35);
+            box-shadow: 0 10px 24px rgba(224, 83, 54, 0.35);
         }
 
         /* Skill Strip */
@@ -492,9 +551,9 @@
         }
 
         .skill-strip-title {
-            color: #8b867e;
+            color: #7c776f;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 2px;
             white-space: nowrap;
         }
@@ -503,17 +562,18 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: flex-end;
-            gap: 10px;
+            gap: 8px;
         }
 
         .skill-list span {
-            padding: 7px 14px;
-            background: var(--bg);
-            border: 1px solid #d1ccc3;
+            padding: 6px 13px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 3px;
             font-size: 11.5px;
             font-weight: 600;
-            color: #494641;
-            transition: background 0.2s, color 0.2s;
+            color: var(--text);
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
         }
 
         .skill-list span:hover {
@@ -531,12 +591,12 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 50px;
+            margin-bottom: 52px;
             gap: 30px;
         }
 
         .section-number {
-            font-size: 12px;
+            font-size: 11.5px;
             color: var(--accent);
             font-weight: 800;
             letter-spacing: 2.5px;
@@ -547,25 +607,25 @@
 
         .section-number::before {
             content: "";
-            width: 22px;
+            width: 24px;
             height: 2px;
             background: var(--accent);
         }
 
         .section-title {
-            max-width: 640px;
+            max-width: 650px;
         }
 
         .section-title h2 {
             font-family: var(--serif);
-            font-size: clamp(36px, 4.5vw, 52px);
+            font-size: clamp(36px, 4.4vw, 52px);
             font-weight: 500;
-            line-height: 1.05;
+            line-height: 1.06;
             margin-bottom: 12px;
         }
 
         .section-title p {
-            color: #77726a;
+            color: var(--muted);
             font-size: 15px;
         }
 
@@ -576,31 +636,62 @@
         }
 
         .about .section-title p {
-            color: #9d9a94;
+            color: #a1a1aa;
         }
 
         .about-content {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 65px;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 64px;
         }
 
         .about-text p {
-            color: #b8b5b0;
-            font-size: 16px;
+            color: #c4c4c9;
+            font-size: 15.5px;
             line-height: 1.9;
             margin-bottom: 18px;
         }
 
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 26px;
+        }
+
+        .highlight-stat {
+            background: var(--dark-card);
+            border: 1px solid #2b2d31;
+            padding: 16px;
+            border-radius: 4px;
+        }
+
+        .highlight-stat strong {
+            display: block;
+            font-family: var(--serif);
+            font-size: 26px;
+            font-weight: 500;
+            color: var(--accent);
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .highlight-stat span {
+            font-size: 11.5px;
+            color: #a1a1aa;
+            font-weight: 600;
+        }
+
         .about-details {
-            border-top: 1px solid #2e2e2e;
+            border-top: 1px solid #2b2d31;
         }
 
         .detail-row {
             display: flex;
             justify-content: space-between;
-            padding: 20px 10px;
-            border-bottom: 1px solid #2e2e2e;
+            align-items: center;
+            padding: 19px 12px;
+            border-bottom: 1px solid #2b2d31;
             font-size: 14px;
             transition: background 0.2s, border-color 0.2s;
         }
@@ -611,11 +702,12 @@
         }
 
         .detail-row span {
-            color: #888;
+            color: #9ca3af;
         }
 
         .detail-row strong {
-            color: #f2f2f2;
+            color: #f4f4f5;
+            text-align: right;
         }
 
         /* Skills */
@@ -624,10 +716,11 @@
             grid-template-columns: repeat(3, 1fr);
             border-top: 1px solid var(--border);
             border-left: 1px solid var(--border);
+            background: var(--surface);
         }
 
         .skill-box {
-            padding: 36px 32px;
+            padding: 34px 30px;
             min-height: 180px;
             border-right: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
@@ -639,22 +732,45 @@
             color: #fff;
         }
 
+        .skill-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
         .skill-box-number {
             color: var(--accent);
             font-size: 11px;
             font-weight: 800;
-            margin-bottom: 22px;
+            letter-spacing: 1px;
+        }
+
+        .skill-level {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding: 3px 8px;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+        }
+
+        .skill-box:hover .skill-level {
+            color: #d4d4d8;
+            border-color: #3f3f46;
         }
 
         .skill-box h3 {
             font-family: var(--serif);
-            font-size: 25px;
+            font-size: 24px;
             font-weight: 500;
             margin-bottom: 8px;
         }
 
         .skill-box p {
-            color: #858078;
+            color: var(--muted);
             font-size: 13.5px;
         }
 
@@ -674,40 +790,51 @@
         }
 
         .project {
-            background: var(--bg);
-            border: 1px solid #d2cdc4;
-            padding: 34px;
-            min-height: 290px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 32px;
+            min-height: 310px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: background 0.25s, border-color 0.25s, transform 0.25s;
+            transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
         }
 
         .project:hover {
             transform: translateY(-4px);
-            background: #fff;
-            border-color: var(--text);
+            border-color: var(--dark);
+            box-shadow: var(--shadow-md);
         }
 
         .project-number {
             color: var(--accent);
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 800;
             letter-spacing: 1.5px;
         }
 
         .project h3 {
             font-family: var(--serif);
-            font-size: 27px;
+            font-size: 25px;
             font-weight: 500;
-            line-height: 1.2;
-            margin: 18px 0 12px;
+            line-height: 1.22;
+            margin: 14px 0 10px;
         }
 
         .project p {
-            color: #77726a;
-            font-size: 14px;
+            color: var(--muted);
+            font-size: 13.8px;
+            line-height: 1.65;
+        }
+
+        .project-impact {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border);
+            font-size: 12px;
+            color: var(--text);
+            font-weight: 600;
         }
 
         .project-bottom {
@@ -715,32 +842,39 @@
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            margin-top: 28px;
+            margin-top: 24px;
         }
 
         .project-tech {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
         }
 
         .project-tech span {
             font-size: 10.5px;
             font-weight: 700;
-            padding: 5px 11px;
-            border: 1px solid #cbc5bc;
+            padding: 4px 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 3px;
         }
 
         .project-link {
             color: var(--accent);
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 800;
+            letter-spacing: 0.6px;
             white-space: nowrap;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
         }
 
         /* Education */
         .timeline {
-            max-width: 860px;
+            max-width: 880px;
             border-left: 2px solid var(--border);
             margin-left: 12px;
             padding-left: 34px;
@@ -748,7 +882,7 @@
 
         .timeline-item {
             display: grid;
-            grid-template-columns: 165px 1fr;
+            grid-template-columns: 175px 1fr;
             gap: 28px;
             padding: 28px 18px;
             border-bottom: 1px solid var(--border);
@@ -777,14 +911,21 @@
 
         .timeline-content h3 {
             font-family: var(--serif);
-            font-size: 25px;
+            font-size: 24px;
             font-weight: 500;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
+        }
+
+        .timeline-institution {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
         }
 
         .timeline-content p {
-            color: #77726a;
-            font-size: 14.5px;
+            color: var(--muted);
+            font-size: 14px;
         }
 
         /* Certificates & Lightbox */
@@ -794,19 +935,20 @@
         }
 
         .certificates .section-title p {
-            color: #999;
+            color: #a1a1aa;
         }
 
         .certificate-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 24px;
+            gap: 22px;
         }
 
         .certificate-card {
             background: var(--dark-card);
-            padding: 30px 32px;
-            border: 1px solid #2e2e2e;
+            padding: 28px 30px;
+            border: 1px solid #2b2d31;
+            border-radius: 5px;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
@@ -817,13 +959,13 @@
 
         .certificate-card:hover {
             border-color: var(--accent);
-            background: #222222;
+            background: #212428;
             transform: translateY(-3px);
         }
 
         .certificate-meta {
             color: var(--accent);
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 800;
             letter-spacing: 1.5px;
             margin-bottom: 8px;
@@ -831,28 +973,40 @@
 
         .certificate-info h3 {
             font-family: var(--serif);
-            font-size: 23px;
+            font-size: 22px;
             font-weight: 500;
             color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .certificate-info p {
+            font-size: 12.5px;
+            color: #9ca3af;
         }
 
         .certificate-action {
             color: var(--accent);
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 800;
             letter-spacing: 1px;
             white-space: nowrap;
-            transition: transform 0.25s;
+            padding: 8px 12px;
+            border: 1px solid rgba(224, 83, 54, 0.35);
+            border-radius: 3px;
+            transition: background 0.2s, color 0.2s;
         }
 
         .certificate-card:hover .certificate-action {
-            transform: translateX(4px);
+            background: var(--accent);
+            color: #fff;
         }
 
-        .lightbox {
+        /* Lightbox & Resume Modal */
+        .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.9);
+            background: rgba(10, 11, 13, 0.9);
+            backdrop-filter: blur(6px);
             display: none;
             align-items: center;
             justify-content: center;
@@ -860,47 +1014,163 @@
             padding: 24px;
         }
 
-        .lightbox.open {
+        .modal-backdrop.open {
             display: flex;
         }
 
-        .lightbox img {
-            max-width: 92%;
-            max-height: 86vh;
-            border: 2px solid #333;
+        .modal-backdrop img {
+            max-width: 90vw;
+            max-height: 84vh;
+            border: 2px solid #2e3136;
+            border-radius: 4px;
+            transition: transform 0.25s ease;
         }
 
-        .lightbox-close {
+        .modal-backdrop img.rotate-landscape {
+            transform: rotate(-90deg);
+            max-width: 78vh;
+            max-height: 85vw;
+        }
+
+        .modal-close {
             position: absolute;
             top: 20px;
-            right: 30px;
+            right: 28px;
             color: #fff;
-            font-size: 38px;
+            font-size: 36px;
             background: none;
             border: none;
             cursor: pointer;
+            line-height: 1;
+            z-index: 3010;
+        }
+
+        .resume-modal-box {
+            background: var(--surface);
+            color: var(--text);
+            width: 100%;
+            max-width: 820px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--border);
+        }
+
+        .resume-modal-header {
+            background: var(--dark);
+            color: #fff;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .resume-modal-header h3 {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .resume-modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resume-dl-btn {
+            background: var(--accent);
+            color: #fff;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 800;
+            border-radius: 3px;
+            letter-spacing: 0.5px;
+        }
+
+        .resume-dl-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .resume-close-btn {
+            background: #27292d;
+            color: #fff;
+            border: 1px solid #3a3d42;
+            padding: 7px 13px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .resume-modal-body {
+            padding: 28px;
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        .cv-sheet {
+            display: grid;
+            gap: 18px;
+            font-size: 13.5px;
+        }
+
+        .cv-top {
+            border-bottom: 2px solid var(--dark);
+            padding-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .cv-top h4 {
+            font-family: var(--serif);
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        .cv-top p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .cv-sec h5 {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .cv-sec ul {
+            padding-left: 18px;
+            color: var(--text);
+            display: grid;
+            gap: 5px;
         }
 
         /* Contact, AI Assistant, Suggestion Box & Footer */
         .contact {
             text-align: center;
-            background: linear-gradient(135deg, #e85d3f 0%, #d44b2d 100%);
+            background: linear-gradient(135deg, #e05336 0%, #c64126 100%);
             color: #fff;
         }
 
         .contact h2 {
             font-family: var(--serif);
-            font-size: clamp(48px, 8vw, 88px);
+            font-size: clamp(44px, 7vw, 82px);
             font-weight: 500;
-            line-height: 0.95;
-            margin-bottom: 22px;
+            line-height: 0.98;
+            margin-bottom: 18px;
         }
 
         .contact > p {
-            max-width: 540px;
-            margin: 0 auto 32px;
+            max-width: 580px;
+            margin: 0 auto 30px;
             font-size: 15.5px;
-            opacity: 0.94;
+            opacity: 0.95;
         }
 
         .contact-links {
@@ -910,23 +1180,30 @@
             flex-wrap: wrap;
         }
 
-        .contact-links a {
+        .contact-links a,
+        .contact-links button {
             background: #fff;
             color: var(--text);
-            padding: 15px 30px;
-            font-size: 13px;
+            padding: 14px 28px;
+            font-size: 12.5px;
             font-weight: 800;
-            transition: background 0.25s, color 0.25s, transform 0.25s;
+            letter-spacing: 0.6px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--sans);
+            transition: background 0.25s, color 0.25s, transform 0.2s;
         }
 
-        .contact-links a:hover {
+        .contact-links a:hover,
+        .contact-links button:hover {
             background: var(--dark);
             color: #fff;
             transform: translateY(-2px);
         }
 
         .contact-panels {
-            max-width: 1080px;
+            max-width: 1100px;
             margin: 48px auto 0;
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -937,11 +1214,12 @@
         .suggestion-box,
         .ai-box {
             background: var(--dark);
-            color: #f4f1eb;
+            color: #f6f4ef;
             padding: 32px;
             text-align: left;
-            border: 1px solid #2b2b2b;
-            box-shadow: 12px 14px 0 rgba(17, 17, 17, 0.24);
+            border: 1px solid #2b2d31;
+            border-radius: 6px;
+            box-shadow: 12px 14px 0 rgba(17, 18, 20, 0.22);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -964,7 +1242,7 @@
         }
 
         .suggestion-sub {
-            color: #9e9a93;
+            color: #a1a1aa;
             font-size: 13px;
             margin-bottom: 18px;
         }
@@ -978,9 +1256,10 @@
         }
 
         .ai-chip {
-            background: #1b1b1b;
-            color: #d8d4cd;
-            border: 1px solid #333;
+            background: #1c1e22;
+            color: #e4e4e7;
+            border: 1px solid #32353b;
+            border-radius: 3px;
             padding: 6px 11px;
             font-size: 11px;
             font-weight: 600;
@@ -992,14 +1271,15 @@
         .ai-chip:hover {
             border-color: var(--accent);
             color: #fff;
-            background: #242424;
+            background: #25282d;
         }
 
         .ai-messages {
-            background: #181818;
-            border: 1px solid #2d2d2d;
+            background: #16181b;
+            border: 1px solid #2c2f34;
+            border-radius: 4px;
             padding: 14px;
-            height: 195px;
+            height: 205px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -1009,15 +1289,16 @@
 
         .ai-msg {
             font-size: 13px;
-            line-height: 1.5;
-            padding: 10px 12px;
-            max-width: 88%;
+            line-height: 1.55;
+            padding: 10px 13px;
+            border-radius: 4px;
+            max-width: 90%;
         }
 
         .ai-msg.bot {
-            background: #232323;
-            color: #eae6df;
-            border-left: 2px solid var(--accent);
+            background: #22252a;
+            color: #f4f4f5;
+            border-left: 2.5px solid var(--accent);
             align-self: flex-start;
         }
 
@@ -1034,8 +1315,9 @@
 
         .ai-input-row input {
             flex: 1;
-            background: #1b1b1b;
-            border: 1px solid #323232;
+            background: #1c1e22;
+            border: 1px solid #32353b;
+            border-radius: 4px;
             color: #fff;
             font-family: var(--sans);
             font-size: 13.5px;
@@ -1052,6 +1334,7 @@
             background: var(--accent);
             color: #fff;
             border: none;
+            border-radius: 4px;
             padding: 0 18px;
             font-family: var(--sans);
             font-size: 12px;
@@ -1075,8 +1358,9 @@
         .suggestion-form input,
         .suggestion-form textarea {
             width: 100%;
-            background: #1b1b1b;
-            border: 1px solid #323232;
+            background: #1c1e22;
+            border: 1px solid #32353b;
+            border-radius: 4px;
             color: #fff;
             font-family: var(--sans);
             font-size: 14px;
@@ -1087,7 +1371,7 @@
 
         .suggestion-form input::placeholder,
         .suggestion-form textarea::placeholder {
-            color: #77736d;
+            color: #7c7f87;
         }
 
         .suggestion-form input:focus,
@@ -1096,7 +1380,7 @@
         }
 
         .suggestion-form textarea {
-            min-height: 118px;
+            min-height: 124px;
             resize: vertical;
         }
 
@@ -1104,6 +1388,7 @@
             background: var(--accent);
             color: #fff;
             border: none;
+            border-radius: 4px;
             padding: 14px 24px;
             font-family: var(--sans);
             font-size: 12.5px;
@@ -1121,18 +1406,19 @@
 
         .suggestion-status {
             font-size: 12.5px;
-            color: #a5d6a7;
+            color: #86efac;
             min-height: 18px;
         }
 
         footer {
             background: var(--dark);
-            color: #777;
+            color: #8b8d94;
             padding: 26px 7%;
             display: flex;
             justify-content: space-between;
+            align-items: center;
             font-size: 12px;
-            border-top: 1px solid #222;
+            border-top: 1px solid #232529;
         }
 
         .back-to-top {
@@ -1144,13 +1430,14 @@
             border-radius: 50%;
             background: var(--dark);
             color: #fff;
-            border: 1px solid #333;
+            border: 1px solid #32353b;
             font-size: 18px;
             cursor: pointer;
             display: none;
             align-items: center;
             justify-content: center;
             z-index: 1500;
+            box-shadow: var(--shadow-md);
         }
 
         .back-to-top.show {
@@ -1163,7 +1450,7 @@
         }
 
         /* Responsive */
-        @media (max-width: 950px) {
+        @media (max-width: 980px) {
             .hero {
                 grid-template-columns: 1fr;
                 text-align: center;
@@ -1187,13 +1474,10 @@
                 order: -1;
             }
             .photo-card {
-                width: 255px;
+                width: 260px;
             }
             .photo-frame {
-                height: 300px;
-            }
-            .monogram-box {
-                font-size: 98px;
+                height: 260px;
             }
             .skills-grid {
                 grid-template-columns: 1fr 1fr;
@@ -1207,9 +1491,10 @@
         @media (max-width: 720px) {
             nav { padding: 0 5%; }
             .menu-toggle { display: block; }
+            .nav-resume-mini { display: none; }
             nav ul {
                 position: fixed;
-                top: 78px;
+                top: 76px;
                 left: 0;
                 width: 100%;
                 background: var(--bg);
@@ -1223,15 +1508,15 @@
             nav ul.open { display: flex; }
             .hero { padding-left: 5%; padding-right: 5%; }
             .hero-ticker { padding: 6px 12px; font-size: 11px; }
-            .photo-card { width: 230px; }
-            .photo-frame { height: 270px; }
-            .monogram-box { font-size: 88px; }
-            .photo-label { right: -18px; width: 72px; height: 72px; font-size: 8.5px; }
+            .hero-info { grid-template-columns: 1fr; gap: 14px; text-align: center; }
+            .photo-card { width: 235px; }
+            .photo-frame { height: 235px; }
+            .photo-label { right: -16px; width: 70px; height: 70px; font-size: 8.5px; }
             .skill-strip { flex-direction: column; align-items: flex-start; }
             .skill-list { justify-content: flex-start; }
             section:not(.hero) { padding: 80px 5%; }
             .section-top { flex-direction: column; }
-            .about-content, .skills-grid, .projects-grid, .certificate-grid, .timeline-item {
+            .about-content, .about-highlights, .skills-grid, .projects-grid, .certificate-grid, .timeline-item {
                 grid-template-columns: 1fr;
             }
             .timeline { padding-left: 22px; }
@@ -1256,7 +1541,8 @@
             <li><a href="#certificates">Certificates</a></li>
         </ul>
         <div class="nav-right">
-            <a href="#contact" class="nav-contact">Contact</a>
+            <button type="button" class="nav-resume-mini" id="navResumeBtn">Resume</button>
+            <a href="#contact" class="nav-contact">Hire / Contact</a>
             <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
         </div>
     </nav>
@@ -1265,33 +1551,36 @@
     <section class="hero" id="home">
         <div class="hero-number">01</div>
         <div class="hero-left">
-            <div class="hello">HELLO, I'M</div>
+            <div class="status-badge">
+                <span class="live-dot"></span>
+                OPEN TO INTERNSHIPS • 2026
+            </div>
             <h1>Anandakrishnan <span>R.</span></h1>
 
             <!-- Course Area & Animated Mini Overview -->
             <div class="hero-course-wrap">
-                <div class="hero-course-label">BCA Data Science • Undergraduate</div>
+                <div class="hero-course-label">BCA Data Science • Amrita Vishwa Vidyapeetham</div>
                 <div class="hero-ticker" aria-live="polite">
                     <span class="ticker-dot"></span>
                     <span class="ticker-prefix">FOCUS</span>
-                    <span class="ticker-text" id="heroTickerText">Data Science, AI & Software Development</span>
+                    <span class="ticker-text" id="heroTickerText">Data Science, AI & Full-Stack Software Development</span>
                     <span class="ticker-cursor">|</span>
                 </div>
             </div>
 
             <p class="hero-description">
-                Exploring the world of data, artificial intelligence and software development.
-                I enjoy learning new technologies and turning ideas into practical digital projects.
+                Detail-oriented BCA Data Science undergraduate building reliable software, database-backed applications,
+                and AI-assisted web solutions. Seeking internship opportunities in Software Development, Data Analytics, or Web Engineering.
             </p>
             <div class="hero-buttons">
-                <a href="#projects" class="btn btn-main">VIEW MY WORK →</a>
-                <a href="#about" class="btn btn-outline">ABOUT ME</a>
-                <a href="file:///C:/Users/USER/Downloads/Anandakrishnan%20R%20-%20CV.pdf" target="_blank" rel="noopener" class="btn btn-resume">VIEW RESUME</a>
+                <a href="#projects" class="btn btn-main">EXPLORE PROJECTS →</a>
+                <button type="button" class="btn btn-resume" id="openResumeBtn">VIEW & DOWNLOAD CV</button>
+                <a href="#contact" class="btn btn-outline">CONTACT ME</a>
             </div>
             <div class="hero-info">
-                <div class="info-item"><span>FIELD</span><strong>Data Science</strong></div>
-                <div class="info-item"><span>INTEREST</span><strong>AI & Technology</strong></div>
-                <div class="info-item"><span>STATUS</span><strong>Student</strong></div>
+                <div class="info-item"><span>DEGREE</span><strong>BCA Data Science</strong></div>
+                <div class="info-item"><span>CORE STACK</span><strong>Python, SQL, Java, Web</strong></div>
+                <div class="info-item"><span>AVAILABILITY</span><strong>Internship Ready</strong></div>
             </div>
         </div>
 
@@ -1299,7 +1588,7 @@
             <div class="photo-card">
                 <div class="photo-frame">
                     <img
-                        src="file:///C:/Users/USER/Downloads/WhatsApp%20Image%202026-11-20%20at%2018.23.49.jpeg"
+                        src="WhatsApp Image 2026-11-20 at 18.23.49.jpeg"
                         alt="Anandakrishnan R"
                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                     >
@@ -1308,140 +1597,210 @@
                 <div class="photo-caption">
                     <div>
                         <strong>Anandakrishnan R</strong>
-                        <p>BCA Data Science • 2026</p>
+                        <p>BCA Data Science • Class of 2028</p>
                     </div>
-                    <span class="photo-tag">2026</span>
+                    <span class="photo-tag">INTERN</span>
                 </div>
-                <div class="photo-label">DATA<br>•<br>AI<br>•<br>CODE</div>
+                <div class="photo-label">DATA<br>•<br>AI<br>•<br>DEV</div>
             </div>
         </div>
     </section>
 
     <!-- Skill Strip -->
     <div class="skill-strip">
-        <div class="skill-strip-title">TECHNOLOGIES I USE</div>
+        <div class="skill-strip-title">TECHNICAL STACK</div>
         <div class="skill-list">
             <span>Python</span>
             <span>Java</span>
-            <span>SQL</span>
+            <span>SQL / SQLite</span>
             <span>PHP</span>
             <span>JavaScript</span>
-            <span>HTML</span>
-            <span>CSS</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
             <span>Data Science</span>
-            <span>AI Tools</span>
+            <span>AI Workflows</span>
         </div>
     </div>
 
     <!-- About -->
     <section class="about" id="about">
-        <div class="section-top">
-            <div class="section-number">02 — ABOUT</div>
+        <div class="section-top reveal">
+            <div class="section-number">02 — PROFILE</div>
             <div class="section-title">
-                <h2>A little about me.</h2>
-                <p>My interests, education and the things I'm currently working towards.</p>
+                <h2>Engineering practical solutions with data and code.</h2>
+                <p>Academic background, technical strengths, and internship objectives.</p>
             </div>
         </div>
-        <div class="about-content">
+        <div class="about-content reveal">
             <div class="about-text">
-                <p>I'm Anandakrishnan R, currently pursuing BCA Data Science. I'm interested in technology, programming, data and artificial intelligence.</p>
-                <p>I enjoy experimenting with new tools, building small projects and learning through practical work.</p>
-                <p>My goal is to develop strong technical skills and eventually create useful technology that solves real problems.</p>
+                <p>I am Anandakrishnan R, an undergraduate pursuing a Bachelor of Computer Applications (BCA) in Data Science at Amrita Vishwa Vidyapeetham, Mysuru Campus.</p>
+                <p>My work bridges software engineering and analytical problem solving—from designing relational SQLite databases and Python management tools to developing responsive web interfaces with HTML, CSS, JavaScript, and PHP.</p>
+                <p>I am actively looking for a software development, web engineering, or data analytics internship where I can contribute to production projects, collaborate with experienced engineers, and deliver measurable value.</p>
+
+                <div class="about-highlights">
+                    <div class="highlight-stat">
+                        <strong>6+</strong>
+                        <span>Projects & Milestones</span>
+                    </div>
+                    <div class="highlight-stat">
+                        <strong>4</strong>
+                        <span>Verified Certifications</span>
+                    </div>
+                    <div class="highlight-stat">
+                        <strong>9+</strong>
+                        <span>Core Technologies</span>
+                    </div>
+                </div>
             </div>
             <div class="about-details">
-                <div class="detail-row"><span>Education</span><strong>BCA Data Science</strong></div>
-                <div class="detail-row"><span>Primary Focus</span><strong>Data & AI</strong></div>
-                <div class="detail-row"><span>Programming</span><strong>Python / Java / PHP / JS</strong></div>
-                <div class="detail-row"><span>Databases</span><strong>SQL</strong></div>
+                <div class="detail-row"><span>Full Name</span><strong>Anandakrishnan R</strong></div>
+                <div class="detail-row"><span>Degree Program</span><strong>BCA in Data Science</strong></div>
+                <div class="detail-row"><span>Campus</span><strong>Amrita Vishwa Vidyapeetham, Mysuru</strong></div>
+                <div class="detail-row"><span>Target Roles</span><strong>Software / Web / Data Intern</strong></div>
+                <div class="detail-row"><span>Languages & Web</span><strong>Python, Java, SQL, PHP, JS, HTML, CSS</strong></div>
+                <div class="detail-row"><span>Email</span><strong>anandhux07@gmail.com</strong></div>
             </div>
         </div>
     </section>
 
     <!-- Skills -->
     <section id="skills">
-        <div class="section-top">
+        <div class="section-top reveal">
             <div class="section-number">03 — SKILLS</div>
             <div class="section-title">
-                <h2>What I work with.</h2>
-                <p>Technologies and areas I'm developing.</p>
+                <h2>Technical competencies.</h2>
+                <p>Core programming languages, web technologies, and analytical tools.</p>
             </div>
         </div>
-        <div class="skills-grid">
-            <div class="skill-box"><div class="skill-box-number">01</div><h3>Python</h3><p>Programming, problem solving and data.</p></div>
-            <div class="skill-box"><div class="skill-box-number">02</div><h3>Java</h3><p>Object-oriented programming and applications.</p></div>
-            <div class="skill-box"><div class="skill-box-number">03</div><h3>SQL</h3><p>Database design and queries.</p></div>
-            <div class="skill-box"><div class="skill-box-number">04</div><h3>PHP</h3><p>Server-side web scripting and backend logic.</p></div>
-            <div class="skill-box"><div class="skill-box-number">05</div><h3>JavaScript</h3><p>Interactive web functionality and DOM scripting.</p></div>
-            <div class="skill-box"><div class="skill-box-number">06</div><h3>CSS</h3><p>Modern layouts, responsive design and styling.</p></div>
-            <div class="skill-box"><div class="skill-box-number">07</div><h3>HTML</h3><p>Semantic web structure and accessible interfaces.</p></div>
-            <div class="skill-box"><div class="skill-box-number">08</div><h3>Data Science</h3><p>Data analysis and analytical thinking.</p></div>
-            <div class="skill-box"><div class="skill-box-number">09</div><h3>AI Tools</h3><p>Exploring AI-assisted development.</p></div>
+        <div class="skills-grid reveal">
+            <div class="skill-box">
+                <div class="skill-box-header"><span class="skill-box-number">01</span><span class="skill-level">Certified</span></div>
+                <h3>Python</h3>
+                <p>Application logic, scripting, data structures, and database integration.</p>
+            </div>
+            <div class="skill-box">
+                <div class="skill-box-header"><span class="skill-box-number">02</span><span class="skill-level">Coursework</span></div>
+                <h3>Java</h3>
+                <p>Object-oriented programming, JDBC connectivity, and algorithmic design.</p>
+            </div>
+            <div class="skill-box">
+                <div class="skill-box-header"><span class="skill-box-number">03</span><span class="skill-level">Applied</span></div>
+                <h3>SQL & SQLite</h3>
+                <p>Relational schema modeling, CRUD operations, and structured querying.</p>
+            </div>
+            <div class="skill-box">
+                <div class="skill-box-header"><span class="skill-box-number">04</span><span class="skill-level">Backend</span></div>
+                <h3>PHP</h3>
+                <p>Server-side scripting, form processing, and dynamic web backends.</p>
+            </div>
+            <div class="skill-box">
+                <div class="skill-box-header"><span class="skill-box-number">05</span><span class="skill-level">Frontend</span></div>
+                <h3>JavaScript</h3>
+                <p>Interactive UI state, DOM manipulation, and asynchronous client logic.</p>
+            </div>
+            <div class="skill-box">
+                <div class="skill-box-header"><span class="skill-box-number">06</span><span class="skill-level">Styling</span></div>
+                <h3>CSS3</h3>
+                <p>Responsive Grid/Flexbox layouts, modern design systems, and animations.</p>
+            </div>
+            <div class="skill-box">
+                <div class="skill-box-header"><span class="skill-box-number">07</span><span class="skill-level">Structure</span></div>
+                <h3>HTML5</h3>
+                <p>Semantic markup, accessible forms, and clean document architecture.</p>
+            </div>
+            <div class="skill-box">
+                <div class="skill-box-header"><span class="skill-box-number">08</span><span class="skill-level">Major</span></div>
+                <h3>Data Science</h3>
+                <p>Statistical reasoning, exploratory analysis, and structured problem solving.</p>
+            </div>
+            <div class="skill-box">
+                <div class="skill-box-header"><span class="skill-box-number">09</span><span class="skill-level">Workflow</span></div>
+                <h3>AI Tools</h3>
+                <p>Prompt engineering, AI-assisted prototyping, and rapid code iteration.</p>
+            </div>
         </div>
     </section>
 
     <!-- Projects -->
     <section class="projects" id="projects">
-        <div class="section-top">
-            <div class="section-number">04 — PROJECTS</div>
+        <div class="section-top reveal">
+            <div class="section-number">04 — PROJECTS & MILESTONES</div>
             <div class="section-title">
-                <h2>Projects, Courses & Workshops.</h2>
-                <p>Practical applications, coursework, workshops, and programming milestones.</p>
+                <h2>Selected work & technical training.</h2>
+                <p>End-to-end applications, hackathon prototypes, and certified coursework.</p>
             </div>
         </div>
-        <div class="projects-grid">
+        <div class="projects-grid reveal">
             <div class="project">
                 <div>
-                    <div class="project-number">01 — PROJECT</div>
+                    <div class="project-number">01 — SOFTWARE APPLICATION</div>
                     <h3>Hospital Appointment System</h3>
-                    <p>Database-driven healthcare scheduling system for managing doctor availability, patient registrations, and appointment bookings.</p>
+                    <p>Database-driven healthcare scheduling system managing doctor availability, patient registration, and conflict-free appointment booking.</p>
+                    <div class="project-impact">Key Focus: Relational schema design & automated slot management</div>
                 </div>
                 <div class="project-bottom">
-                    <div class="project-tech"><span>Python</span><span>SQLite</span><span>Database</span></div>
-                    <a href="#contact" class="project-link">ASK AI →</a>
+                    <div class="project-tech"><span>Python</span><span>SQLite</span><span>SQL</span></div>
+                    <a href="#contact" class="project-link" data-ask="Tell me more about the Hospital Appointment System">DETAILS →</a>
                 </div>
             </div>
             <div class="project">
                 <div>
-                    <div class="project-number">02 — PROJECT</div>
+                    <div class="project-number">02 — WEB PLATFORM</div>
                     <h3>School Education Portal</h3>
-                    <p>Academic web platform designed to organize student records, class schedules, and foundational school education resources.</p>
+                    <p>Academic management web application organizing student records, class timetables, and structured school education resources.</p>
+                    <div class="project-impact">Key Focus: Responsive frontend + PHP backend data handling</div>
                 </div>
                 <div class="project-bottom">
                     <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span></div>
-                    <a href="#education" class="project-link">VIEW →</a>
+                    <a href="#contact" class="project-link" data-ask="Tell me about the School Education Portal">DETAILS →</a>
                 </div>
             </div>
             <div class="project">
                 <div>
-                    <div class="project-number">03 — WORKSHOP</div>
+                    <div class="project-number">03 — HACKATHON • SIH 2026</div>
+                    <h3>AI Live-Call Deepfake Detector</h3>
+                    <p>Developed with Team Axiom for Smart India Hackathon 2026 to detect synthetic voice manipulation and real-time call spoofing.</p>
+                    <div class="project-impact">Key Focus: Real-time audio anomaly detection & pitch architecture</div>
+                </div>
+                <div class="project-bottom">
+                    <div class="project-tech"><span>AI / ML</span><span>Python</span><span>SIH 2026</span></div>
+                    <a href="#contact" class="project-link" data-ask="Tell me about your SIH 2026 project">DETAILS →</a>
+                </div>
+            </div>
+            <div class="project">
+                <div>
+                    <div class="project-number">04 — WORKSHOP • AUG 2026</div>
+                    <h3>Data Analytics & Industry 4.0</h3>
+                    <p>Technical workshop organized by Dept. of BCA, Amrita Vishwa Vidyapeetham in collaboration with iRobo Automation Pvt. Ltd.</p>
+                    <div class="project-impact">Issued by: Amrita & iRobo Automation • 19 Aug 2026</div>
+                </div>
+                <div class="project-bottom">
+                    <div class="project-tech"><span>Data Analytics</span><span>Industry 4.0</span></div>
+                    <a href="#certificates" class="project-link">CERTIFICATE →</a>
+                </div>
+            </div>
+            <div class="project">
+                <div>
+                    <div class="project-number">05 — WORKSHOP • AUG 2026</div>
                     <h3>AI Tools & Claude Workshop</h3>
-                    <p>Hands-on workshop exploring modern AI tools, prompt workflows, and AI-assisted development and productivity.</p>
+                    <p>Intensive hands-on workshop covering modern LLM workflows, data analysis with AI, and AI-accelerated coding and debugging.</p>
+                    <div class="project-impact">Issued by: be10x • 16 Aug 2026</div>
                 </div>
                 <div class="project-bottom">
-                    <div class="project-tech"><span>AI Tools</span><span>Claude</span></div>
-                    <a href="#certificates" class="project-link">VIEW →</a>
+                    <div class="project-tech"><span>Claude</span><span>Data Analysis</span><span>AI Tools</span></div>
+                    <a href="#certificates" class="project-link">CERTIFICATE →</a>
                 </div>
             </div>
             <div class="project">
                 <div>
-                    <div class="project-number">04 — COURSEWORK</div>
-                    <h3>NPTEL Java</h3>
-                    <p>Structured programming coursework focused on Java fundamentals, object-oriented principles, and algorithmic problem solving.</p>
+                    <div class="project-number">06 — CERTIFICATION • OCT 2026</div>
+                    <h3>Cisco Python Essentials 1</h3>
+                    <p>Cisco Networking Academy certification validating proficiency in Python fundamentals, data collections, file I/O, and modular scripting.</p>
+                    <div class="project-impact">Issued by: Cisco Networking Academy & Python Institute</div>
                 </div>
                 <div class="project-bottom">
-                    <div class="project-tech"><span>Java</span><span>OOP</span><span>NPTEL</span></div>
-                    <a href="#certificates" class="project-link">VIEW →</a>
-                </div>
-            </div>
-            <div class="project">
-                <div>
-                    <div class="project-number">05 — CERTIFICATION</div>
-                    <h3>Cisco Python</h3>
-                    <p>Cisco Networking Academy Python Essentials training covering core syntax, data structures, logic, and practical scripting.</p>
-                </div>
-                <div class="project-bottom">
-                    <div class="project-tech"><span>Python</span><span>Cisco</span></div>
-                    <a href="#certificates" class="project-link">VIEW →</a>
+                    <div class="project-tech"><span>Python</span><span>Cisco</span><span>Scripting</span></div>
+                    <a href="#certificates" class="project-link">CERTIFICATE →</a>
                 </div>
             </div>
         </div>
@@ -1449,33 +1808,36 @@
 
     <!-- Education -->
     <section id="education">
-        <div class="section-top">
+        <div class="section-top reveal">
             <div class="section-number">05 — EDUCATION</div>
             <div class="section-title">
-                <h2>My learning journey.</h2>
-                <p>Academic background and current degree.</p>
+                <h2>Academic background.</h2>
+                <p>Formal degree program and foundational schooling.</p>
             </div>
         </div>
-        <div class="timeline">
+        <div class="timeline reveal">
             <div class="timeline-item">
-                <div class="timeline-year">CURRENT</div>
+                <div class="timeline-year">2025 — PRESENT</div>
                 <div class="timeline-content">
-                    <h3>BCA Data Science</h3>
-                    <p>Currently pursuing an undergraduate degree in Data Science, building strong foundations in programming, databases, web development, and analytical problem solving.</p>
+                    <h3>Bachelor of Computer Applications (BCA) — Data Science</h3>
+                    <div class="timeline-institution">Amrita Vishwa Vidyapeetham, Mysuru Campus</div>
+                    <p>Building strong engineering and analytical foundations across Python, Java, SQL databases, web technologies, statistics, and data science workflows.</p>
                 </div>
             </div>
             <div class="timeline-item">
-                <div class="timeline-year">12TH GRADE</div>
+                <div class="timeline-year">COMPLETED 2025</div>
                 <div class="timeline-content">
                     <h3>Higher Secondary Education (Class XII)</h3>
-                    <p>Graduated higher secondary school with a strong analytical foundation, sparking my interest in programming, data, and modern technology.</p>
+                    <div class="timeline-institution">Kerala Higher Secondary Board</div>
+                    <p>Graduated with strong analytical and quantitative fundamentals, establishing the groundwork for computer science and data-driven problem solving.</p>
                 </div>
             </div>
             <div class="timeline-item">
-                <div class="timeline-year">10TH GRADE</div>
+                <div class="timeline-year">COMPLETED 2023</div>
                 <div class="timeline-content">
                     <h3>Secondary School Education (Class X)</h3>
-                    <p>Completed secondary schooling with solid fundamentals across mathematics, science, and core academic subjects.</p>
+                    <div class="timeline-institution">Secondary Education Board, Kerala</div>
+                    <p>Completed secondary education with consistent academic performance in mathematics, science, and foundational computing.</p>
                 </div>
             </div>
         </div>
@@ -1483,89 +1845,94 @@
 
     <!-- Certificates -->
     <section class="certificates" id="certificates">
-        <div class="section-top">
-            <div class="section-number">06 — CERTIFICATES</div>
+        <div class="section-top reveal">
+            <div class="section-number">06 — CREDENTIALS</div>
             <div class="section-title">
-                <h2>Certifications.</h2>
-                <p>Click a certificate name to view the certificate.</p>
+                <h2>Verified certifications.</h2>
+                <p>Select any credential card below to inspect the certificate document.</p>
             </div>
         </div>
-        <div class="certificate-grid">
-            <div class="certificate-card" data-img="file:///C:/Users/USER/Downloads/certificatte%201.jpeg">
+        <div class="certificate-grid reveal">
+            <div class="certificate-card" data-img="img222.jpeg">
                 <div class="certificate-info">
-                    <div class="certificate-meta">01 — CERTIFICATE</div>
-                    <h3>NPTEL</h3>
+                    <div class="certificate-meta">01 — CISCO NETWORKING ACADEMY • OCT 2026</div>
+                    <h3>Python Essentials 1</h3>
+                    <p>Cisco Networking Academy & Python Institute • Cert ID: 01d9176b</p>
                 </div>
-                <span class="certificate-action">VIEW →</span>
+                <span class="certificate-action">INSPECT →</span>
             </div>
-            <div class="certificate-card" data-img="file:///C:/Users/USER/Downloads/WhatsApp%20Image%202026-11-28%20at%2009.41.13.jpeg">
+            <div class="certificate-card" data-img="img33.jpeg" data-rotate="true">
                 <div class="certificate-info">
-                    <div class="certificate-meta">02 — CERTIFICATE</div>
-                    <h3>Professional Certification</h3>
+                    <div class="certificate-meta">02 — AMRITA & IROBO AUTOMATION • AUG 2026</div>
+                    <h3>Data Analytics and Industry 4.0</h3>
+                    <p>Technical Workshop • Dept. of BCA, Amrita Mysuru Campus</p>
                 </div>
-                <span class="certificate-action">VIEW →</span>
+                <span class="certificate-action">INSPECT →</span>
             </div>
-            <div class="certificate-card" data-img="file:///C:/Users/USER/Downloads/WhatsApp%20Image%202026-11-28%20at%2009.41.16.jpeg">
+            <div class="certificate-card" data-img="WhatsApp Image 2026-11-28 at 09.41.16.jpeg">
                 <div class="certificate-info">
                     <div class="certificate-meta">03 — BE10X WORKSHOP • AUG 2026</div>
-                    <h3>AI Tools & Claude Workshop (be10x)</h3>
+                    <h3>AI Tools & Claude Workshop</h3>
+                    <p>AI-assisted data analysis, debugging & developer workflows</p>
                 </div>
-                <span class="certificate-action">VIEW →</span>
+                <span class="certificate-action">INSPECT →</span>
             </div>
-            <div class="certificate-card" data-img="file:///C:/Users/USER/Downloads/WhatsApp%20Image%202026-11-28%20at%2009.41.13.jpeg">
+            <div class="certificate-card" data-img="WhatsApp Image 2026-11-28 at 09.41.13.jpg">
                 <div class="certificate-info">
-                    <div class="certificate-meta">04 — AMRITA & EDSPIRE • FEB 2026</div>
+                    <div class="certificate-meta">04 — AMRITA & EDSPIRE RESEARCH • FEB 2026</div>
                     <h3>AR/VR Game Development & Immersive XR</h3>
+                    <p>Technical Talk • Dept. of BCA, Amrita Mysuru Campus</p>
                 </div>
-                <span class="certificate-action">VIEW →</span>
+                <span class="certificate-action">INSPECT →</span>
             </div>
         </div>
     </section>
 
     <!-- Contact -->
     <section class="contact" id="contact">
-        <h2>Let's talk.</h2>
-        <p>Interested in technology, projects or collaboration? Ask my AI profile assistant or send a message below.</p>
+        <h2>Let's build together.</h2>
+        <p>Recruiting for a Software Development, Web Engineering, or Data Science internship? Screen my profile with the AI assistant or reach out directly.</p>
         <div class="contact-links">
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=anandhux07@gmail.com" target="_blank" rel="noopener">EMAIL ME</a>
-            <a href="https://www.linkedin.com/in/anandakrishnan-r-029995389" target="_blank" rel="noopener">LINKEDIN</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=anandhux07@gmail.com&su=Internship%20Opportunity%20%E2%80%94%20Anandakrishnan%20R" target="_blank" rel="noopener">EMAIL FOR INTERNSHIP</a>
+            <a href="https://www.linkedin.com/in/anandakrishnan-r-029995389" target="_blank" rel="noopener">LINKEDIN PROFILE</a>
+            <button type="button" id="contactResumeBtn">REVIEW RESUME</button>
         </div>
 
         <div class="contact-panels">
             <!-- Profile AI Assistant -->
             <div class="ai-box">
                 <div>
-                    <div class="suggestion-tag">PROFILE ASSISTANT</div>
+                    <div class="suggestion-tag">RECRUITER & PROFILE ASSISTANT</div>
                     <h3>Ask About My Profile</h3>
-                    <p class="suggestion-sub">Get instant answers about my skills, projects, education, and certifications.</p>
+                    <p class="suggestion-sub">Instant answers on internship availability, tech stack, projects, and education.</p>
                     <div class="ai-chips">
-                        <button type="button" class="ai-chip" data-q="What are your technical skills?">Skills</button>
+                        <button type="button" class="ai-chip" data-q="Why should we hire Anandakrishnan for an internship?">Internship Fit</button>
+                        <button type="button" class="ai-chip" data-q="What is your technical stack?">Tech Stack</button>
                         <button type="button" class="ai-chip" data-q="Tell me about your projects">Projects</button>
-                        <button type="button" class="ai-chip" data-q="What is your education background?">Education</button>
                         <button type="button" class="ai-chip" data-q="What certificates do you have?">Certificates</button>
                         <button type="button" class="ai-chip" data-q="How can I contact Anandakrishnan?">Contact</button>
                     </div>
                     <div class="ai-messages" id="aiMessages">
-                        <div class="ai-msg bot">Hi! I'm Anandakrishnan's portfolio assistant. Ask me anything about his BCA Data Science studies, skills, projects, or certifications.</div>
+                        <div class="ai-msg bot">Hello! I'm Anandakrishnan's portfolio assistant. Ask me about his internship availability, Python/SQL/Web projects, BCA Data Science coursework, or certifications.</div>
                     </div>
                 </div>
                 <form class="ai-input-row" id="aiForm">
-                    <input type="text" id="aiInput" placeholder="Ask about skills, projects, education..." autocomplete="off" required>
+                    <input type="text" id="aiInput" placeholder="Ask about internship fit, stack, or projects..." autocomplete="off" required>
                     <button type="submit" class="ai-send-btn">ASK</button>
                 </form>
             </div>
 
-            <!-- Suggestion Box -->
+            <!-- Suggestion / Direct Message Box -->
             <div class="suggestion-box">
                 <div>
-                    <div class="suggestion-tag">FEEDBACK & IDEAS</div>
-                    <h3>Leave a Suggestion</h3>
-                    <p class="suggestion-sub">Have an idea, feedback, or project suggestion? Send it straight to my Gmail.</p>
+                    <div class="suggestion-tag">DIRECT MESSAGE & FEEDBACK</div>
+                    <h3>Send a Note or Opportunity</h3>
+                    <p class="suggestion-sub">Share an internship role, project collaboration, or portfolio feedback directly to Gmail.</p>
                 </div>
                 <form class="suggestion-form" id="suggestionForm">
-                    <input type="text" id="senderName" placeholder="Your Name (optional)">
-                    <textarea id="suggestionText" placeholder="Write your suggestion here..." required></textarea>
-                    <button type="submit" class="suggestion-btn">SEND SUGGESTION →</button>
+                    <input type="text" id="senderName" placeholder="Your Name / Organization (optional)">
+                    <textarea id="suggestionText" placeholder="Write your message, role details, or feedback here..." required></textarea>
+                    <button type="submit" class="suggestion-btn">SEND VIA GMAIL →</button>
                     <div class="suggestion-status" id="suggestionStatus"></div>
                 </form>
             </div>
@@ -1574,17 +1941,69 @@
 
     <!-- Footer -->
     <footer>
-        <div>© 2026 Anandakrishnan R</div>
-        <div>BCA Data Science</div>
+        <div>© 2026 Anandakrishnan R • Built with HTML, CSS & JavaScript</div>
+        <div>BCA Data Science • Mysuru & Kollam, India</div>
     </footer>
 
     <!-- Back to Top -->
     <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 
     <!-- Certificate Lightbox -->
-    <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <div class="modal-backdrop" id="lightbox">
+        <button class="modal-close" id="lightboxClose" aria-label="Close">&times;</button>
         <img src="" alt="Certificate Preview" id="lightboxImg">
+    </div>
+
+    <!-- Resume Reader & Download Modal -->
+    <div class="modal-backdrop" id="resumeModal">
+        <div class="resume-modal-box">
+            <div class="resume-modal-header">
+                <h3>Curriculum Vitae — Anandakrishnan R</h3>
+                <div class="resume-modal-actions">
+                    <a href="Anandakrishnan R - CV.pdf" download="Anandakrishnan_R_CV.pdf" target="_blank" rel="noopener" class="resume-dl-btn">DOWNLOAD PDF ↓</a>
+                    <button type="button" class="resume-close-btn" id="closeResumeBtn">CLOSE</button>
+                </div>
+            </div>
+            <div class="resume-modal-body">
+                <div class="cv-sheet">
+                    <div class="cv-top">
+                        <div>
+                            <h4>Anandakrishnan R</h4>
+                            <p>BCA Data Science Undergraduate • Amrita Vishwa Vidyapeetham, Mysuru</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <p><strong>Email:</strong> anandhux07@gmail.com</p>
+                            <p><strong>Phone:</strong> +91 81570 54906</p>
+                        </div>
+                    </div>
+                    <div class="cv-sec">
+                        <h5>Objective</h5>
+                        <p>Motivated BCA Data Science student seeking an internship in Software Development, Web Engineering, or Data Analytics to apply skills in Python, SQL, Java, PHP, and JavaScript to real-world projects.</p>
+                    </div>
+                    <div class="cv-sec">
+                        <h5>Technical Skills</h5>
+                        <p><strong>Languages:</strong> Python, Java, SQL, PHP, JavaScript, HTML5, CSS3 &nbsp;|&nbsp; <strong>Tools & Domains:</strong> SQLite, Data Science Fundamentals, AI Workflows, Visual Studio</p>
+                    </div>
+                    <div class="cv-sec">
+                        <h5>Key Projects</h5>
+                        <ul>
+                            <li><strong>Hospital Appointment System (Python, SQLite):</strong> Built a relational database application managing doctor schedules, patient registration, and appointment booking.</li>
+                            <li><strong>School Education Portal (HTML, CSS, JS, PHP):</strong> Developed a structured web portal for managing academic records and class schedules.</li>
+                            <li><strong>AI Live-Call Deepfake Detector (SIH 2026 — Team Axiom):</strong> Designed an AI voice-spoofing detection prototype for Smart India Hackathon 2026.</li>
+                        </ul>
+                    </div>
+                    <div class="cv-sec">
+                        <h5>Certifications & Workshops</h5>
+                        <ul>
+                            <li>Cisco Networking Academy — Python Essentials 1 (Oct 2026)</li>
+                            <li>Data Analytics and Industry 4.0 Workshop — Amrita & iRobo Automation (Aug 2026)</li>
+                            <li>AI Tools & Claude Workshop — be10x (Aug 2026)</li>
+                            <li>AR/VR Game Development & Immersive XR — Amrita & EDspire Research (Feb 2026)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -1614,14 +2033,26 @@
         menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
         navItems.forEach((a) => a.addEventListener("click", () => navLinks.classList.remove("open")));
 
+        // Scroll Reveal Observer
+        const revealEls = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => observer.observe(el));
+
         // Hero Course Area Animated Ticker
         const tickerEl = document.getElementById("heroTickerText");
         const tickerItems = [
-            "Data Science, AI & Software Development",
-            "Python, Java, SQL, PHP, JavaScript & CSS",
-            "Building: Hospital Appointment & School Portals",
-            "Certified: Cisco Python, NPTEL & be10x AI",
-            "Turning Ideas into Practical Digital Projects"
+            "Data Science, AI & Full-Stack Software Development",
+            "Python, Java, SQL, PHP, JavaScript, HTML5 & CSS3",
+            "Projects: Hospital Appointment System & School Portal",
+            "Smart India Hackathon 2026 Participant • Team Axiom",
+            "Certified: Cisco Python, Data Analytics & be10x AI"
         ];
         let tickerIndex = 0;
 
@@ -1640,14 +2071,30 @@
         document.querySelectorAll(".certificate-card").forEach((c) => {
             c.addEventListener("click", () => {
                 lightboxImg.src = c.dataset.img;
+                lightboxImg.classList.toggle("rotate-landscape", c.dataset.rotate === "true");
                 lightbox.classList.add("open");
             });
         });
 
+        // Resume Modal
+        const resumeModal = document.getElementById("resumeModal");
+        const openResume = () => resumeModal.classList.add("open");
+        const closeResume = () => resumeModal.classList.remove("open");
+        document.getElementById("openResumeBtn").addEventListener("click", openResume);
+        document.getElementById("navResumeBtn").addEventListener("click", openResume);
+        document.getElementById("contactResumeBtn").addEventListener("click", openResume);
+        document.getElementById("closeResumeBtn").addEventListener("click", closeResume);
+        resumeModal.addEventListener("click", (e) => { if (e.target === resumeModal) closeResume(); });
+
         const closeLb = () => lightbox.classList.remove("open");
         document.getElementById("lightboxClose").addEventListener("click", closeLb);
         lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLb(); });
-        document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeLb();
+                closeResume();
+            }
+        });
 
         // Profile AI Assistant
         const aiForm = document.getElementById("aiForm");
@@ -1657,36 +2104,39 @@
         function getProfileReply(query) {
             const q = query.toLowerCase();
             if (/(hello|hi|hey|greetings)/.test(q)) {
-                return "Hello! I can tell you about Anandakrishnan R's BCA Data Science degree, technical skills (Python, Java, SQL, PHP, JavaScript, CSS, HTML), projects, or certificates.";
+                return "Hello! I can summarize Anandakrishnan R's internship readiness, technical stack (Python, Java, SQL, PHP, JS, HTML, CSS), projects, and certifications.";
+            }
+            if (/(hire|intern|fit|strength|why|role|opportunity)/.test(q)) {
+                return "Anandakrishnan combines strong fundamentals in Python, SQLite, Java, and web development (PHP/JS/HTML/CSS) with hands-on database projects, Smart India Hackathon 2026 experience, and verified Cisco/Amrita certifications—making him ready to contribute immediately as a Software, Web, or Data Intern.";
             }
             if (/(skill|tech|stack|language|php|python|java|sql|css|javascript|html)/.test(q)) {
-                return "Anandakrishnan works with Python, Java, SQL, PHP, JavaScript, HTML, CSS, Data Science fundamentals, and modern AI Tools.";
+                return "His core stack includes Python, Java, SQL/SQLite, PHP, JavaScript, HTML5, CSS3, Data Science fundamentals, and AI-assisted development workflows.";
             }
             if (/(hospital|appointment)/.test(q)) {
-                return "His Hospital Appointment System is built with Python and SQLite to handle patient bookings, doctor schedules, and database records.";
+                return "The Hospital Appointment System is built with Python and SQLite to manage doctor schedules, patient registration, and conflict-free appointment booking.";
             }
             if (/(school|portal)/.test(q)) {
-                return "His School Education Portal is a web project built with HTML, CSS, JavaScript, and PHP to organize student records and academic schedules.";
+                return "The School Education Portal is built with HTML, CSS, JavaScript, and PHP to organize student records, class schedules, and academic resources.";
+            }
+            if (/(sih|hackathon|deepfake|voice)/.test(q)) {
+                return "For Smart India Hackathon (SIH) 2026 with Team Axiom, he helped develop an AI live-call deepfake and voice-changer detection prototype.";
             }
             if (/(project|work|build|built)/.test(q)) {
-                return "Key projects & milestones include the Hospital Appointment System (Python & SQLite), School Education Portal (HTML, CSS, JS, PHP), AI Tools & Claude Workshop, NPTEL Java, and Cisco Python.";
+                return "His key projects include the Hospital Appointment System (Python & SQLite), School Education Portal (HTML, CSS, JS, PHP), and an AI Live-Call Deepfake Detector (SIH 2026).";
             }
-            if (/(education|study|degree|college|bca|12th|10th)/.test(q)) {
-                return "Anandakrishnan R is currently pursuing a BCA in Data Science, following his 12th Grade (Higher Secondary) and 10th Grade (Secondary School) education.";
+            if (/(education|study|degree|college|amrita|bca|12th|10th)/.test(q)) {
+                return "He is pursuing a BCA in Data Science at Amrita Vishwa Vidyapeetham, Mysuru Campus, following his Higher Secondary (Class XII) and Secondary (Class X) education in Kerala.";
             }
-            if (/(certif|nptel|cisco|be10x|workshop|xr|ar|vr)/.test(q)) {
-                return "His certifications include NPTEL, Cisco Python Essentials, the AI Tools & Claude Workshop (be10x, Aug 2026), and AR/VR Game Development & Immersive XR (Amrita & Edspire, Feb 2026).";
+            if (/(certif|nptel|cisco|be10x|workshop|xr|ar|vr|irobo|analytics)/.test(q)) {
+                return "His verified credentials include Cisco Python Essentials 1 (Oct 2026), Data Analytics & Industry 4.0 with iRobo Automation (Aug 2026), the be10x AI Tools & Claude Workshop (Aug 2026), and AR/VR Game Development & Immersive XR (Feb 2026).";
             }
             if (/(resume|cv)/.test(q)) {
-                return "You can view or download his CV directly using the 'VIEW RESUME' button in the top hero section of this page.";
+                return "Click 'REVIEW RESUME' right above or 'VIEW & DOWNLOAD CV' in the hero section to read his full CV summary and download the PDF.";
             }
-            if (/(contact|email|linkedin|reach|hire|connect)/.test(q)) {
-                return "You can reach Anandakrishnan via email at anandhux07@gmail.com, connect on LinkedIn, or use the Suggestion Box right next to this chat.";
+            if (/(contact|email|linkedin|reach|connect|phone)/.test(q)) {
+                return "You can email him at anandhux07@gmail.com, call +91 81570 54906, connect on LinkedIn, or send a message using the form next to this chat.";
             }
-            if (/(who|about|anandakrishnan|name)/.test(q)) {
-                return "Anandakrishnan R is a BCA Data Science student focused on programming, databases, web development, and AI-assisted applications.";
-            }
-            return "I can help with details on Anandakrishnan's skills, projects (Hospital Appointment System & School Education Portal), education, certificates, resume, or contact info. What would you like to know?";
+            return "I can provide details on Anandakrishnan's internship fit, technical stack, projects (Hospital Appointment System, School Education Portal, SIH 2026), education, or resume. What would you like to check?";
         }
 
         function sendAiMessage(text) {
@@ -1716,21 +2166,27 @@
             chip.addEventListener("click", () => sendAiMessage(chip.dataset.q));
         });
 
-        // Suggestion Box -> Gmail
+        document.querySelectorAll("[data-ask]").forEach((link) => {
+            link.addEventListener("click", () => {
+                setTimeout(() => sendAiMessage(link.dataset.ask), 350);
+            });
+        });
+
+        // Suggestion / Opportunity Box -> Gmail
         const suggestionForm = document.getElementById("suggestionForm");
         const suggestionStatus = document.getElementById("suggestionStatus");
         suggestionForm.addEventListener("submit", (e) => {
             e.preventDefault();
-            const name = document.getElementById("senderName").value.trim() || "Portfolio Visitor";
+            const name = document.getElementById("senderName").value.trim() || "Recruiter / Visitor";
             const message = document.getElementById("suggestionText").value.trim();
             if (!message) return;
 
-            const subject = `Portfolio Suggestion from ${name}`;
+            const subject = `Internship / Portfolio Inquiry from ${name}`;
             const body = `Hi Anandakrishnan,\n\n${message}\n\n— ${name}`;
             const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=anandhux07@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
             window.open(gmailUrl, "_blank", "noopener");
-            suggestionStatus.textContent = "Opening Gmail with your suggestion...";
+            suggestionStatus.textContent = "Opening Gmail with your message...";
             suggestionForm.reset();
         });
     </script>
